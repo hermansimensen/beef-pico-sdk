@@ -1,0 +1,164 @@
+Archive member included to satisfy reference by file (symbol)
+
+C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+                              C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o (main)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .data          0x00000000        0x0 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .bss           0x00000000        0x0 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .note.GNU-stack
+                0x00000000        0x0 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .note.GNU-stack
+                0x00000000        0x0 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x10000000         0x00200000         xr
+RAM              0x20000000         0x00082000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+
+.text           0x10000000      0x2d4
+ *(.vectors)
+ .vectors       0x10000000      0x110 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+                0x10000000                __vectors
+ *(.embedded_block)
+ .embedded_block
+                0x10000110       0x14 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+                0x10000110                embedded_block
+ *(.text.reset_handler)
+ .text.reset_handler
+                0x10000124       0x50 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+                0x10000124                _reset_handler
+                0x1000015a                _isr_default
+ *(.text*)
+ .text.aeabi_unwind
+                0x10000174        0x2 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+                0x10000174                __aeabi_unwind_cpp_pr0
+ *fill*         0x10000176        0x2 
+ .text          0x10000178      0x15a C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+                0x10000178                main
+                0x100001c6                bf::helloworld::Program::GpioInit(unsigned int)
+                0x10000276                bf::helloworld::Program::GpioSet(unsigned int)
+                0x10000292                bf::helloworld::Program::GpioClear(unsigned int)
+                0x100002ae                bf::helloworld::Program::Delay(int)
+                0x100002cc                FORCELINKMOD_helloworld_Program
+ *(.rodata*)
+                0x100002d4                        . = ALIGN (0x4)
+ *fill*         0x100002d2        0x2 
+
+.glue_7         0x100002d4        0x0
+ .glue_7        0x100002d4        0x0 linker stubs
+
+.glue_7t        0x100002d4        0x0
+ .glue_7t       0x100002d4        0x0 linker stubs
+
+.vfp11_veneer   0x100002d4        0x0
+ .vfp11_veneer  0x100002d4        0x0 linker stubs
+
+.v4_bx          0x100002d4        0x0
+ .v4_bx         0x100002d4        0x0 linker stubs
+
+.iplt           0x100002d4        0x0
+ .iplt          0x100002d4        0x0 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+
+.ARM.extab
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+
+.ARM.exidx      0x100002d4       0x10
+                [!provide]                        PROVIDE (__exidx_start = .)
+ *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+ .ARM.exidx     0x100002d4       0x10 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+                                 0x30 (size before relaxing)
+                [!provide]                        PROVIDE (__exidx_end = .)
+
+.rel.dyn        0x100002e4        0x0
+ .rel.iplt      0x100002e4        0x0 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+                0x100002e4                        . = ALIGN (0x4)
+                0x100002e4                        __etext = .
+
+.data           0x20000000        0x0 load address 0x100002e4
+                0x20000000                        __data_start__ = .
+ *(.data*)
+ *(.sdata*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __data_end__ = .
+
+.igot.plt       0x20000000        0x0
+ .igot.plt      0x20000000        0x0 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+
+.bss            0x20000000        0x0
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __bss_start__ = .
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __bss_end__ = .
+
+.heap           0x20000000        0x0
+                0x20000000                        __heap_start__ = .
+                0x20000000                        . = ALIGN (0x4)
+                0x20082000                        __StackTop = (ORIGIN (RAM) + LENGTH (RAM))
+                0x20080000                        __StackLimit = (__StackTop - 0x2000)
+                [!provide]                        PROVIDE (__stack = __StackTop)
+
+/DISCARD/
+ *(.eh_frame)
+ *(.note*)
+ *(.comment)
+LOAD C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+LOAD C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a
+OUTPUT(C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/blink.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x30
+ .ARM.attributes
+                0x00000000       0x24 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .ARM.attributes
+                0x00000024       0x34 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_line     0x00000000      0x22f
+ .debug_line    0x00000000       0xa2 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .debug_line    0x000000a2      0x18d C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_info     0x00000000      0x464
+ .debug_info    0x00000000       0x22 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .debug_info    0x00000022      0x442 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_abbrev   0x00000000      0x18e
+ .debug_abbrev  0x00000000       0x12 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+ .debug_abbrev  0x00000012      0x17c C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_aranges  0x00000000       0x28
+ .debug_aranges
+                0x00000000       0x28 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+
+.debug_str      0x00000000      0x2a1
+ .debug_str     0x00000000      0x2a1 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+                                 0x85 (size before relaxing)
+ .debug_str     0x000002a1      0x248 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_ranges   0x00000000       0x20
+ .debug_ranges  0x00000000       0x20 C:/Users/Herman/Projects/pico_beef_blink/helloworld/out/crt0.o
+
+.debug_loc      0x00000000       0x16
+ .debug_loc     0x00000000       0x16 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_pubnames
+                0x00000000      0x11b
+ .debug_pubnames
+                0x00000000      0x11b C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_pubtypes
+                0x00000000       0x48
+ .debug_pubtypes
+                0x00000000       0x48 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)
+
+.debug_frame    0x00000000       0x94
+ .debug_frame   0x00000000       0x94 C:/Users/Herman/Projects/pico_beef_blink/build/Debug_thumbv8m.main-none-eabi/helloworld/helloworld.a(helloworld_Program.obj)

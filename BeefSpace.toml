@@ -1,0 +1,15 @@
+FileVersion = 1
+Projects = {helloworld = {Path = "helloworld"}}
+ExtraPlatforms = ["Unknown32", "aarch64-linux-android"]
+
+[Workspace]
+StartupProject = "helloworld"
+
+[Configs.Debug."thumbv8m.main-none-eabi"]
+AllocType = "CRT"
+RuntimeKind = "Reduced"
+ReflectKind = "Minimal"
+RuntimeChecks = false
+EmitDynamicCastCheck = false
+EnableObjectDebugFlags = false
+EmitObjectAccessCheck = false
