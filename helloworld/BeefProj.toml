@@ -5,6 +5,9 @@ Name = "helloworld"
 TargetType = "BeefLib"
 StartupObject = "helloworld.Program"
 
+[Dependencies]
+PicoSDK = "*"
+
 [Configs.Debug.Win64]
 BuildKind = "DynamicLib"
 

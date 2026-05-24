@@ -1,7 +1,7 @@
 FileVersion = 1
 LastConfig = "Debug"
 LastPlatform = "thumbv8m.main-none-eabi"
-RecentFilesList = ["helloworld\\src\\Program.bf", "Disassembly", "helloworld\\src\\RP2350.bf", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "d:\\BeefFork\\BeefLibs\\corlib\\src\\Platform.bf"]
+RecentFilesList = ["g:\\BeefFork\\BeefLibs\\corlib\\src\\Runtime.bf", "PicoSDK\\src\\cyw43\\Cyw43.bf", "PicoSDK\\src\\cyw43\\Cyw43Bus.bf", "PicoSDK\\src\\RP2350.bf", "helloworld\\src\\Program.bf", "PicoSDK\\src\\Gpio.bf", "PicoSDK\\src\\Register.bf", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly", "Disassembly"]
 
 [MainWindow]
 X = 1
@@ -15,15 +15,16 @@ Type = "DockingFrame"
 SplitType = 2
 
 [[MainDockingFrame.DockedWidgets]]
-RequestedWidth = 406.0
-RequestedHeight = 487.0
-SizePriority = 487.0
+RequestedWidth = 1635.0
+RequestedHeight = 64.0
+SizePriority = 279.0
 Type = "DockingFrame"
 SplitType = 1
 
 [[MainDockingFrame.DockedWidgets.DockedWidgets]]
-RequestedWidth = 281.0
-RequestedHeight = 678.0
+RequestedWidth = 282.0
+RequestedHeight = 459.0
+SizePriority = 686.0
 Type = "TabbedView"
 
 [[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
@@ -44,32 +45,76 @@ Type = "TabbedView"
 
 [[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
 Active = true
+TabLabel = "Runtime.bf"
+TabWidth = 102.0
+TabIsPinned = false
+Type = "SourceViewPanel"
+FilePath = "g:\\BeefFork\\BeefLibs\\corlib\\src\\Runtime.bf"
+CursorPos = 17516
+VertPos = 10110.0
+ProjectName = "corlib"
+
+[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
+TabLabel = "Cyw43.bf"
+TabWidth = 92.0
+TabIsPinned = false
+Type = "SourceViewPanel"
+FilePath = "PicoSDK\\src\\cyw43\\Cyw43.bf"
+CursorPos = 3235
+VertPos = 720.0
+ProjectName = "PicoSDK"
+
+[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
+TabLabel = "Cyw43Bus.bf"
+TabWidth = 112.0
+TabIsPinned = false
+Type = "SourceViewPanel"
+FilePath = "PicoSDK\\src\\cyw43\\Cyw43Bus.bf"
+CursorPos = 3154
+VertPos = 450.0
+ProjectName = "PicoSDK"
+
+[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
+TabLabel = "RP2350.bf"
+TabWidth = 98.0
+TabIsPinned = false
+Type = "SourceViewPanel"
+FilePath = "PicoSDK\\src\\RP2350.bf"
+CursorPos = 416
+ProjectName = "PicoSDK"
+
+[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
+TabLabel = "Gpio.bf"
+TabWidth = 83.0
+TabIsPinned = false
+Type = "SourceViewPanel"
+FilePath = "PicoSDK\\src\\Gpio.bf"
+CursorPos = 33
+VertPos = 45.0
+ProjectName = "PicoSDK"
+
+[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
+TabLabel = "Register.bf"
+TabWidth = 102.0
+TabIsPinned = false
+Type = "SourceViewPanel"
+FilePath = "PicoSDK\\src\\Register.bf"
+CursorPos = 33
+ProjectName = "PicoSDK"
+
+[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
 TabLabel = "Program.bf"
 TabWidth = 96.0
 TabIsPinned = false
 Type = "SourceViewPanel"
 FilePath = "helloworld\\src\\Program.bf"
-CursorPos = 518
-ProjectName = "helloworld"
-
-[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
-TabLabel = "Disassembly"
-TabWidth = 122.0
-TabIsPinned = false
-Type = "DisassemblyPanel"
-
-[[MainDockingFrame.DockedWidgets.DockedWidgets.Tabs]]
-TabLabel = "RP2350.bf"
-TabWidth = 88.0
-TabIsPinned = false
-Type = "SourceViewPanel"
-FilePath = "helloworld\\src\\RP2350.bf"
-CursorPos = 2354
+CursorPos = 454
 ProjectName = "helloworld"
 
 [[MainDockingFrame.DockedWidgets]]
 RequestedWidth = 318.0
 RequestedHeight = 279.0
+SizePriority = 279.0
 Type = "DockingFrame"
 SplitType = 1
 

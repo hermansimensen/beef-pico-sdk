@@ -9,11 +9,24 @@
 
 set -euo pipefail
 
+pause_on_exit() {
+    local rc=$?
+    echo ""
+    if [ $rc -ne 0 ]; then
+        echo "==> FAILED (exit code $rc)"
+    else
+        echo "==> SUCCESS"
+    fi
+    echo "Press Enter to close..."
+    read -r || true
+}
+trap pause_on_exit EXIT
+
 # ---- Paths ----------------------------------------------------------------
 WORKSPACE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PROJECT_DIR="$WORKSPACE_DIR/helloworld"
 BUILD_DIR="$WORKSPACE_DIR/build/Debug_thumbv8m.main-none-eabi"
-STARTUP_DIR="$PROJECT_DIR/startup"
+STARTUP_DIR="$WORKSPACE_DIR/PicoSDK/startup"
 OUT_DIR="$PROJECT_DIR/out"
 
 TOOLCHAIN="/c/Users/Herman/.pico-sdk/toolchain/14_2_Rel1/bin"
@@ -67,15 +80,22 @@ echo "    Assembly OK."
 # ---- Step 4: Link ---------------------------------------------------------
 echo "==> [4/5] Linking..."
 
-# StaticLib build bundles all objects (helloworld + corlib) into helloworld.a
+# BeefBuild produces one archive per project. helloworld.a contains helloworld
+# objects (and corlib). PicoSDK.a contains the SDK library objects.
 BEEF_ARCHIVE="$BUILD_DIR/helloworld/helloworld.a"
+PICOSDK_ARCHIVE="$BUILD_DIR/PicoSDK/PicoSDK.a"
 
 if [ ! -f "$BEEF_ARCHIVE" ]; then
     echo "ERROR: $BEEF_ARCHIVE not found — did the IDE build succeed with StaticLib?"
     exit 1
 fi
 
-echo "    Linking $BEEF_ARCHIVE + crt0.o..."
+EXTRA_ARCHIVES=()
+if [ -f "$PICOSDK_ARCHIVE" ]; then
+    EXTRA_ARCHIVES+=("$PICOSDK_ARCHIVE")
+fi
+
+echo "    Linking $BEEF_ARCHIVE ${EXTRA_ARCHIVES[*]+${EXTRA_ARCHIVES[*]}} + crt0.o..."
 
 "$LD" \
     -T "$STARTUP_DIR/rp2350_flash.ld" \
@@ -83,7 +103,8 @@ echo "    Linking $BEEF_ARCHIVE + crt0.o..."
     -Map "$OUT_DIR/blink.map" \
     -o "$OUT_DIR/blink.elf" \
     "$OUT_DIR/crt0.o" \
-    "$BEEF_ARCHIVE"
+    "$BEEF_ARCHIVE" \
+    "${EXTRA_ARCHIVES[@]}"
 
 echo "    Link OK."
 "$SIZE" "$OUT_DIR/blink.elf"

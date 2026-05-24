@@ -149,5 +149,32 @@ _isr_default:
 __aeabi_unwind_cpp_pr0:
     bx      lr
 
+@ ============================================================
+@ MALLOC / FREE STUBS
+@ AllocType = "CRT" in BeefSpace maps Internal.Malloc/Free to these
+@ names. Program.bf never allocates, so stubs that return NULL / no-op
+@ are sufficient to satisfy the linker.
+@ ============================================================
+    .section .text.malloc_stub, "ax"
+    .thumb_func
+    .global malloc
+    .type   malloc, %function
+malloc:
+    movs    r0, #0
+    bx      lr
+
+    .thumb_func
+    .global free
+    .type   free, %function
+free:
+    bx      lr
+
+    .thumb_func
+    .global realloc
+    .type   realloc, %function
+realloc:
+    movs    r0, #0
+    bx      lr
+
 @ Non-executable stack marker (must be in its own section at end of file)
     .section .note.GNU-stack, "", %progbits

@@ -1,5 +1,5 @@
 FileVersion = 1
-Projects = {helloworld = {Path = "helloworld"}}
+Projects = {helloworld = {Path = "helloworld"}, PicoSDK = {Path = "PicoSDK"}}
 ExtraPlatforms = ["Unknown32", "aarch64-linux-android"]
 
 [Workspace]
@@ -7,9 +7,10 @@ StartupProject = "helloworld"
 
 [Configs.Debug."thumbv8m.main-none-eabi"]
 AllocType = "CRT"
-RuntimeKind = "Reduced"
+RuntimeKind = "Disabled"
 ReflectKind = "Minimal"
 RuntimeChecks = false
 EmitDynamicCastCheck = false
 EnableObjectDebugFlags = false
 EmitObjectAccessCheck = false
+PreprocessorMacros = ["BF_CRT_DISABLE"]
